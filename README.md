@@ -16,6 +16,7 @@ Then open http://localhost:5180. Press Ctrl+C in the terminal to stop it. Set `P
 
 - Add symbols as Yahoo Finance writes them: `AAPL`, `BRK-B`, `BTC-USD`, `^GSPC`.
 - Your list (up to 20 symbols) is saved in your browser.
+- Use the button at the top right to switch between light and dark mode. Until you do, the page follows your computer's setting.
 - Prices refresh every 15 seconds while the page is visible. Hover over the strip to pause it.
 
 ## About the prices

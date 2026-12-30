@@ -88,5 +88,6 @@ test('server answers quotes, refuses bad input, and serves only its own files', 
   const many = Array.from({ length: 21 }, (_, i) => `S${i}`).join(',');
   assert.equal((await get(`/api/quotes?symbols=${many}`)).status, 400);
   assert.equal((await get('/')).status, 200);
+  assert.equal((await get('/theme.js')).status, 200);
   assert.equal((await get('/server.js')).status, 404);
 });
