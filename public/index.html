@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Ticker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <!-- The strip repeats what the watchlist says, so screen readers skip it. -->
+  <div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <main>
+    <header>
+      <h1>Watchlist</h1>
+      <p id="updated">Loading prices…</p>
+    </header>
+
+    <form id="add-form">
+      <label for="symbol">Add a symbol</label>
+      <div class="row">
+        <input id="symbol" placeholder="MSFT" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="message">
+        <button id="add">Add</button>
+      </div>
+      <p id="message" role="status"></p>
+    </form>
+
+    <p id="offline" role="alert" hidden></p>
+    <ul id="list"></ul>
+    <p id="empty" hidden>Your watchlist is empty. Add a symbol above to see its price.</p>
+
+    <footer>Prices come from Yahoo Finance's unofficial feed and may be delayed. Don't use them to time trades.</footer>
+  </main>
+</body>
+</html>
