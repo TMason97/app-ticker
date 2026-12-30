@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { exec } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { createPriceService, normalizeSymbol } from './prices.js';
@@ -56,5 +57,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   });
   // 127.0.0.1 keeps it reachable from this computer only.
-  server.listen(port, '127.0.0.1', () => console.log(`Ticker running at http://localhost:${port}`));
+  server.listen(port, '127.0.0.1', () => {
+    const url = `http://localhost:${port}`;
+    console.log(`Ticker running at ${url}`);
+    // Used by "Launch App Ticker.bat", so the browser opens only once the page is ready.
+    if (process.argv.includes('--open') && process.platform === 'win32') exec(`start "" ${url}`);
+  });
 }

@@ -6,6 +6,10 @@ A small page that shows live prices for the symbols you pick. It runs on your ow
 
 You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install.
 
+On Windows, double-click `Launch App Ticker.bat`. It starts the ticker and opens it in your browser. Close its window to stop the ticker.
+
+Or start it from a terminal:
+
 ```
 npm start
 ```
